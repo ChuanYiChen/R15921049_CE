@@ -2,9 +2,10 @@
 # Modify the source lists below to add your own C and assembly files
 
 # Add your C source files here:
+#PROJECT_C_SOURCES = test.c shake256_KeccakF1600.c
 PROJECT_C_SOURCES = test.c shake256.c
 # Add your assembly source files here:
-PROJECT_ASM_SOURCES = 
+PROJECT_ASM_SOURCES = #KeccakF1600.S
 
 # Convert sources to object file paths
 PROJECT_C_OBJS = $(addprefix obj/,$(PROJECT_C_SOURCES:.c=.c.o))

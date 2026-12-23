@@ -1,0 +1,93 @@
+Origin :
+=== Benchmarks ===
+
+cycles for poly_ntt: 
+35830
+
+cycles for keypair generation: 
+1324809
+
+cycles for encapsulation: 
+1480959
+
+cycles for decapsulation: 
+1740526
+
+Benchmarks completed!
+
+
+=== Stack Usage Measurements ===
+
+Measuring keypair generation stack usage...
+
+stack usage for keypair generation: 10464 bytes
+Measuring encapsulation stack usage...
+
+stack usage for encapsulation: 13600 bytes
+Measuring decapsulation stack usage...
+
+stack usage for decapsulation: 14664 bytes
+Stack measurements completed!
+
+
+
+Plantard with NTT POLYASM
+=== Benchmarks ===
+
+cycles for poly_ntt: 
+13935
+
+cycles for keypair generation: 
+1182560
+
+cycles for encapsulation: 
+1399229
+
+cycles for decapsulation: 
+1589202
+
+Benchmarks completed!
+
+
+=== Stack Usage Measurements ===
+
+Measuring keypair generation stack usage...
+
+stack usage for keypair generation: 10464 bytes
+Measuring encapsulation stack usage...
+
+stack usage for encapsulation: 13600 bytes
+Measuring decapsulation stack usage...
+
+stack usage for decapsulation: 14664 bytes
+Stack measurements completed!
+
+
+Plantard with NTT INTT POLYASM
+cycles for poly_ntt: 
+13934
+
+cycles for keypair generation: 
+1182536
+
+cycles for encapsulation: 
+1271073
+
+cycles for decapsulation: 
+1428918
+
+Benchmarks completed!
+
+
+=== Stack Usage Measurements ===
+
+Measuring keypair generation stack usage...
+
+stack usage for keypair generation: 10464 bytes
+Measuring encapsulation stack usage...
+
+stack usage for encapsulation: 13600 bytes
+Measuring decapsulation stack usage...
+
+stack usage for decapsulation: 14772 bytes
+Stack measurements completed!

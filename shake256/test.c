@@ -107,12 +107,12 @@ static void run_speed(void)
   shake256(speed_digest, 1024, speed_msg, 1024);
   newcount = hal_get_time();
   hal_send_str("cycles for SHAKE256: ");
-#ifdef MPS2_AN386
+/*#ifdef MPS2_AN386
   (void)oldcount; (void)newcount;
   sprintf(outstr, "[cycle counts not meaningful in qemu emulation]\n");
-#else
+#else*/
   sprintf(outstr, "%llu\n", newcount-oldcount);
-#endif
+//#endif
   hal_send_str(outstr);
 
   // Initialize state for Keccak permutation benchmark
@@ -125,12 +125,12 @@ static void run_speed(void)
   KeccakF1600_StatePermute(state);
   newcount = hal_get_time();
   hal_send_str("cycles for KeccakF1600: ");
-#ifdef MPS2_AN386
+/*#ifdef MPS2_AN386
   (void)oldcount; (void)newcount;
   sprintf(outstr, "[cycle counts not meaningful in qemu emulation]\n");
-#else
+#else*/
   sprintf(outstr, "%llu\n", newcount-oldcount);
-#endif
+//#endif
   hal_send_str(outstr);
 
   hal_send_str("Benchmarks completed!\n");
