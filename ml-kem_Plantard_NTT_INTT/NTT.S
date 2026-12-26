@@ -6,21 +6,20 @@
   .text
   .align        2
 
-  @             One packed butterfly pair; r10 contains the Plantard-encoded root.
   .macro        PLANTARD_PAIR
-  ldr           r0, [r8],                                                                                #4
-  ldr           r1, [r9],                                                                                #4
+  ldr           r0, [r8],                                                          #4
+  ldr           r1, [r9],                                                          #4
   smulwb        r2, r10, r1
   smlabb        r2, r2, r11, r12
-  asr           r2, r2,                                                                                  #16
+  asr           r2, r2,                                                            #16
   smulwt        r3, r10, r1
   smlabb        r3, r3, r11, r12
-  asr           r3, r3,                                                                                  #16
-  pkhbt         r2, r2, r3, lsl                                                                          #16
+  asr           r3, r3,                                                            #16
+  pkhbt         r2, r2, r3, lsl                                                    #16
   sadd16        r3, r0, r2
   ssub16        r0, r0, r2
-  str           r3, [r8,                                                                                 #-4]
-  str           r0, [r9,                                                                                 #-4]
+  str           r3, [r8,                                                           #-4]
+  str           r0, [r9,                                                           #-4]
   .endm
 
   .global       KYBER_NAMESPACE(ntt)
@@ -29,34 +28,34 @@
 KYBER_NAMESPACE(ntt):
   push          {r4-r11, lr}
 
-  add           r6, r0,                                                                                  #512
-  movs          r4,                                                                                      #128
+  add           r6, r0,                                                            #512
+  movs          r4,                                                                #128
   ldr           r7, =KYBER_NAMESPACE(plantard_zetas)
-  add           r7, r7,                                                                                  #4
-  movw          r11,                                                                                     #3329
-  movw          r12,                                                                                     #26632
+  add           r7, r7,                                                            #4
+  movw          r11,                                                               #3329
+  movw          r12,                                                               #26632
 
 1:
-  sub           r8, r6,                                                                                  #512
+  sub           r8, r6,                                                            #512
 2:
-  ldr           r10, [r7],                                                                               #4
-  add           r9, r8, r4, lsl                                                                          #1
-  cmp           r4,                                                                                      #8
+  ldr           r10, [r7],                                                         #4
+  add           r9, r8, r4, lsl                                                    #1
+  cmp           r4,                                                                #8
   blo           4f
-  mov           r5, r4, lsr                                                                              #3
+  mov           r5, r4, lsr                                                        #3
 3:
   .rept         4
   PLANTARD_PAIR
   .endr
-  subs          r5, r5,                                                                                  #1
+  subs          r5, r5,                                                            #1
   bne           3b
   b             5f
 
 4:
-  mov           r5, r4, lsr                                                                              #1
+  mov           r5, r4, lsr                                                        #1
 6:
   PLANTARD_PAIR
-  subs          r5, r5,                                                                                  #1
+  subs          r5, r5,                                                            #1
   bne           6b
 
 5:
@@ -64,8 +63,8 @@ KYBER_NAMESPACE(ntt):
   cmp           r8, r6
   blo           2b
 
-  lsrs          r4, r4,                                                                                  #1
-  cmp           r4,                                                                                      #1
+  lsrs          r4, r4,                                                            #1
+  cmp           r4,                                                                #1
   bhi           1b
 
   pop           {r4-r11, pc}
@@ -76,7 +75,6 @@ KYBER_NAMESPACE(ntt):
   .type         KYBER_NAMESPACE(plantard_zetas), %object
   .global       KYBER_NAMESPACE(plantard_zetas)
 KYBER_NAMESPACE(plantard_zetas):
-  @             T = round(root * 2^32 / 3329); SMULW/SMLABB compute ((int16_t)(T*a >> 16)*q + 8q) >> 16.
   .word         1290167, -2064267850, -966335387, -51606696
   .word         -886345008, 812805466, -1847519726, 1094061961
   .word         1370157786, -1819136043, 249002309, 1028263423

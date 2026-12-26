@@ -1,3 +1,15 @@
+## For the folders
+   shake256_origin --- The origin c code implementation of SHAKE256
+   shake256_BI --- Assembly implementation of Keccak with bit interleaving
+   shake256_NOBI --- Assembly implementation of Keccak without bit interleaving
+
+   ml-kem_origin --- The origin c code implementation of ML-KEM
+   ml-kem_Montgomery_ALL --- Assembly implementation of NTT, INTT (With Montgomry Reduction) and poly_add/poly_sub
+   ml-kem_Montgomery_NTT_INTT --- Assembly implementation of NTT and INTT (With Montgomry Reduction)
+   ml-kem_Montgomery_NTT_INTT --- Assembly implementation of NTT(With Montgomry Reduction)
+   ml-kem_Plantard_ALL --- Assembly implementation of NTT, INTT (With Plantard Reduction) and poly_add/poly_sub
+   ml-kem_Plantard_NTT_INTT --- Assembly implementation of NTT and INTT (With Plantard Reduction)
+   ml-kem_Plantard_NTT_INTT --- Assembly implementation of NTT(With Plantard Reduction)
 # NTU Cryptographic Engineering 2026
 
 This repository contains implementations of various cryptographic algorithms cross-compiled for an Arm Cortex-M4 microcontrollers. Code can be tested using QEMU emulation or deployed on a STM32F407 development board for performance benchmarking.

@@ -6,7 +6,6 @@
   .text
   .align            2
 
-  @                 r10 is the inverse twiddle; lr holds the Plantard encoding of 1.
   .macro            PLANTARD_INV_PAIR
   ldr               r0, [r8],                                                                  #4
   ldr               r1, [r9],                                                                  #4
@@ -80,7 +79,6 @@ KYBER_NAMESPACE(invntt):
   cmp               r4,                                                                        #128
   bls               1b
 
-  @                 The reference fqmul(..., 1441) applies R/128, which is 512 mod q.
   ldr               lr, =KYBER_NAMESPACE(plantard_inv_scale)
   ldr               lr, [lr]
   sub               r8, r6,                                                                    #512
@@ -106,7 +104,6 @@ KYBER_NAMESPACE(invntt):
   .global           KYBER_NAMESPACE(plantard_inv_scale)
   .type             KYBER_NAMESPACE(plantard_inv_scale), %object
 KYBER_NAMESPACE(plantard_inv_scale):
-  @                 round(512 * 2^32 / 3329)
   .word             660565712
   .size             KYBER_NAMESPACE(plantard_inv_scale), .-KYBER_NAMESPACE(plantard_inv_scale)
 

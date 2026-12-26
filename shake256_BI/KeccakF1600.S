@@ -10,11 +10,9 @@
     .type                        keccakf1600, %function
     .align                       2
 
-    /*
-* A lane is stored as two 32-bit words:
-    even                         holds bits 0,2,...,62;
-    *                            odd holds bits 1,3,...,63. This makes one-bit rotations inexpensive.
-    */
+
+    //even                       holds bits 0,2,...,62;
+    //odd                        holds bits 1,3,...,63. */
     .macro                       RHO_PI_STORE_BI even, odd, target, shift
     .if                          \shift == 0
     strd                         \even, \odd, [sp,                                                                                                             #(\target * 8)]
@@ -42,7 +40,7 @@
     RHO_PI_STORE_BI              r0, r1, \target, \shift
     .endm
 
-    /*                           C[x] = A[x,0] ^ A[x,1] ^ ... ^ A[x,4]. */
+    //                           C[x] = A[x,0] ^ A[x,1] ^ ... ^ A[x,4].
     .macro                       COLUMN_PARITY_PAIR x0, x1, x0_even, x0_odd, x1_even, x1_odd, save_x0, save_x1
     ldrd                         \x0_even, \x0_odd, [r12,                                                                                                      #(\x0 * 8)]
     ldrd                         r2, r3, [r12,                                                                                                                 #((\x0 + 5) * 8)]
@@ -168,12 +166,10 @@
     eors                         r5, r5, r9
     strd                         r4, r5, [r12,                                                                                                                 #(\row * 40 + 24)]
 
-    /*                           B3 is dead after lane 3, so Iota can use its registers. */
     .if                          \row == 0
     ldrd                         r8, r9, [lr],                                                                                                                 #8
     .endif
 
-    /*                           Lane 0 can overwrite B2 after lanes 1-3 are complete. */
     bics                         r6, r2
     eors                         r6, r0
     bics                         r7, r3
@@ -184,7 +180,6 @@
     .endif
     strd                         r6, r7, [r12,                                                                                                                 #(\row * 40)]
 
-    /*                           Lane 4 can overwrite B1 now that lane 0 is complete. */
     bics                         r2, r0
     eors                         r2, r10
     bics                         r3, r1
@@ -192,7 +187,7 @@
     strd                         r2, r3, [r12,                                                                                                                 #(\row * 40 + 32)]
     .endm
 
-    /*                           Convert the standard (lo, hi) lane at r5 into interleaved words. */
+    //                           Convert into interleaved words.
     .macro                       INTERLEAVE_LANE check
     ldrd                         r0, r1, [r5]
     .if                          \check
@@ -239,7 +234,7 @@
     strd                         r2, r0, [r5],                                                                                                                 #8
     .endm
 
-    /*                           Convert the interleaved lane at r5 back into standard (lo, hi) words. */
+    //                           Convert back into standard words
     .macro                       DEINTERLEAVE_LANE check
     ldrd                         r2, r0, [r5]
     .if                          \check
@@ -290,7 +285,6 @@
     strd                         r0, r1, [r5],                                                                                                                 #8
     .endm
 
-    /*                           Spread each half-word's bits into even bit positions at assembly time. */
     .macro                       SPREAD16 value
     .set                         \value, (\value) & 0x55555555
     .set                         \value, (\value | (\value >> 1)) & 0x33333333
@@ -318,7 +312,6 @@ keccakf1600:
     sub                          sp, sp,                                                                                                                       #240
     mov                          r12, r0
 
-    /*                           Bit-interleave all 25 lanes once, then keep the working state that way. */
     movw                         r6,                                                                                                                           #0x5555
     movt                         r6,                                                                                                                           #0x5555
     movw                         r7,                                                                                                                           #0x3333
@@ -343,7 +336,7 @@ keccakf1600:
     COLUMN_PARITY_PAIR           2, 3, r0, r1, r6, r7, 1, 1
     COLUMN_PARITY                4
 
-    /*                           Keep C0, C1, and C4 in registers when they are needed again. */
+    /*                           Keep C0, C1, and C4 in registers*/
     THETA_RHO_BI_PAIR_D          0, 0, 0, 5, 16, 36, r10, r11
     THETA_RHO_BI_PAIR            10, 7, 3, 15, 23, 41
     THETA_RHO_BI_PREFETCH        20, 14, 18, 1
@@ -353,7 +346,7 @@ keccakf1600:
     THETA_RHO_BI_PAIR            11, 17, 10, 16, 8, 45
     THETA_RHO_BI_PREFETCH        21, 24, 2, 2
 
-    /*                           C1 stays in r10/r11 for D2; only C3 needs to be loaded. */
+    /*                           r10 for C1, r11 for D2*/
     ldrd                         r8, r9, [sp,                                                                                                                  #224]
     THETA_RHO_BI_PAIR_PREFETCH_D 7, 20, 62, 11, 6, r10, r11, r2, r3, r8, r9
     THETA_RHO_BI_PAIR            12, 2, 43, 17, 18, 15
@@ -369,7 +362,6 @@ keccakf1600:
     THETA_RHO_BI_PAIR            14, 22, 39, 19, 13, 8
     THETA_RHO_BI                 24, 4, 14
 
-    /*                           Each Chi row consumes 40 stack bytes; restore the scratch base afterward. */
     CHI_ROW                      0
     CHI_ROW                      1
     CHI_ROW                      2
@@ -380,7 +372,7 @@ keccakf1600:
     tst.w                        lr,                                                                                                                           #0xff
     bne                          .Lround
 
-    /*                           Restore the conventional 64-bit lane representation for the C caller. */
+    //                           Restore the conventional 64-bit lane
     movw                         r6,                                                                                                                           #0x5555
     movt                         r6,                                                                                                                           #0x5555
     movw                         r7,                                                                                                                           #0x3333
@@ -405,10 +397,7 @@ keccakf1600:
     .size                        KeccakF1600_StatePermute, .-KeccakF1600_StatePermute
     .size                        keccakf1600, .-keccakf1600
 
-    /*
-    *                            The table begins 64 bytes into a 256-byte block. After 24 constants,
-    *                            lr points at the next block, so one TST ends the fixed-round loop.
-    */
+    //                           round constants
     .balign                      256
     .space                       64
 .Lround_constants:
